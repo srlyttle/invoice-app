@@ -7,6 +7,8 @@ repo (rename `CLAUDE.global.md` → `~/.claude/CLAUDE.md`).
 - `PROBLEM.md`        → the problem, the user, the wedge, non-goals, risks. Read before AGENTS.md.
 
 ## Config (read at every Claude Code session)
+- `HANDOVER.md`       → repo root — current state, updated on every merge to `main` (see the
+                        `handover` skill under `.claude/skills/`). Read this first.
 - `CLAUDE.global.md`  → rename to `~/.claude/CLAUDE.md` (personal prefs, all repos)
 - `CLAUDE.md`         → repo root — operating manual, points at PROBLEM.md + AGENTS.md
 - `WORKFLOW.md`       → repo root — the build + learning loop + kickoff prompt
@@ -31,11 +33,12 @@ repo (rename `CLAUDE.global.md` → `~/.claude/CLAUDE.md`).
 ## Suggested repo layout once you scaffold
 ```
 repo/
-  PROBLEM.md  CLAUDE.md  AGENTS.md  WORKFLOW.md  MANIFEST.md
+  HANDOVER.md  PROBLEM.md  CLAUDE.md  AGENTS.md  WORKFLOW.md  MANIFEST.md
+  .claude/skills/handover/SKILL.md
   docs/       architecture-hla.svg  system-design.svg  erd.svg
   specs/      slice-0..6.md
   infra/      services/  web/  packages/   (app/ added in slice 6)
 ```
 
 ## Reading order for a fresh session
-PROBLEM.md → AGENTS.md → WORKFLOW.md → the one current slice spec.
+HANDOVER.md → PROBLEM.md → AGENTS.md → WORKFLOW.md → the one current slice spec.
