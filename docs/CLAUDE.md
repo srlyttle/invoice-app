@@ -28,6 +28,8 @@ fast. Optimise for my comprehension, not your throughput.
 - **Stop at the slice's completion criteria.** Treat each criterion as something I must be able to
   *explain*, not just observe passing. Don't mark a slice done if I can't explain a criterion.
 - **End each slice:** demonstrate the happy path, then `terraform destroy` and confirm clean teardown.
+- **Then run the interview drill** (WORKFLOW.md step 10) — a timed-feeling coding + AWS system-design
+  mock interview on what was just built, before moving to the next slice.
 
 ## Hard rules
 - Terraform only for infra — no console-clicked resources, no drift.
