@@ -1,0 +1,101 @@
+<svg width="100%" viewBox="0 0 680 700" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title>AutoQuote system design — AWS deployment topology</title>
+<desc>Infrastructure view. Clients (browser SPA and third parties) sit outside the AWS account boundary. Inside: an edge tier (CloudFront, API Gateway, Cognito), six Lambda functions, a messaging/orchestration tier (EventBridge, SQS+DLQ, Step Functions), Bedrock and S3, a private VPC holding RDS Postgres, and a CloudWatch/X-Ray observability band. Stripe and Xero are external SaaS integrations below the boundary.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#9c9a92" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<rect x="80" y="44" width="230" height="52" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="195" y="65" font-size="14" font-weight="500" fill="#2C2C2A" text-anchor="middle">Web app (browser)</text>
+<text x="195" y="83" font-size="12" fill="#5F5E5A" text-anchor="middle">React SPA</text>
+
+<rect x="360" y="44" width="240" height="52" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="480" y="65" font-size="14" font-weight="500" fill="#2C2C2A" text-anchor="middle">Third-party clients</text>
+<text x="480" y="83" font-size="12" fill="#5F5E5A" text-anchor="middle">public API + webhooks</text>
+
+<rect x="30" y="122" width="620" height="474" rx="16" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="46" y="142" font-size="13" font-weight="500" fill="#5F5E5A">AWS account · provisioned by Terraform</text>
+
+<rect x="55" y="156" width="175" height="50" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="142" y="176" font-size="14" font-weight="500" fill="#2C2C2A" text-anchor="middle">CloudFront</text>
+<text x="142" y="193" font-size="12" fill="#5F5E5A" text-anchor="middle">CDN: SPA + photos</text>
+
+<rect x="248" y="156" width="172" height="50" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="334" y="176" font-size="14" font-weight="500" fill="#2C2C2A" text-anchor="middle">API Gateway</text>
+<text x="334" y="193" font-size="12" fill="#5F5E5A" text-anchor="middle">HTTP API + authz</text>
+
+<rect x="438" y="156" width="168" height="50" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="522" y="176" font-size="14" font-weight="500" fill="#2C2C2A" text-anchor="middle">Cognito</text>
+<text x="522" y="193" font-size="12" fill="#5F5E5A" text-anchor="middle">user pool (PKCE)</text>
+
+<rect x="55" y="230" width="551" height="104" rx="10" fill="#F7F5EF" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text x="66" y="248" font-size="13" font-weight="500" fill="#534AB7">Lambda (Node/TS)</text>
+<rect x="68" y="256" width="170" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="153" y="275" font-size="13" fill="#26215C" text-anchor="middle">api</text>
+<rect x="250" y="256" width="170" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="335" y="275" font-size="13" fill="#26215C" text-anchor="middle">extraction</text>
+<rect x="432" y="256" width="162" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="513" y="275" font-size="13" fill="#26215C" text-anchor="middle">pricing</text>
+<rect x="68" y="294" width="170" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="153" y="313" font-size="13" fill="#26215C" text-anchor="middle">signature</text>
+<rect x="250" y="294" width="170" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="335" y="313" font-size="13" fill="#26215C" text-anchor="middle">notifier</text>
+<rect x="432" y="294" width="162" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="513" y="313" font-size="13" fill="#26215C" text-anchor="middle">webhooks</text>
+
+<rect x="55" y="356" width="175" height="50" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="142" y="376" font-size="14" font-weight="500" fill="#04342C" text-anchor="middle">EventBridge</text>
+<text x="142" y="393" font-size="12" fill="#0F6E56" text-anchor="middle">domain event bus</text>
+
+<rect x="248" y="356" width="160" height="50" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="328" y="376" font-size="14" font-weight="500" fill="#04342C" text-anchor="middle">SQS + DLQ</text>
+<text x="328" y="393" font-size="12" fill="#0F6E56" text-anchor="middle">work queue</text>
+
+<rect x="428" y="356" width="178" height="50" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="517" y="376" font-size="14" font-weight="500" fill="#04342C" text-anchor="middle">Step Functions</text>
+<text x="517" y="393" font-size="12" fill="#0F6E56" text-anchor="middle">extract→price→draft</text>
+
+<rect x="55" y="430" width="175" height="80" rx="10" fill="none" stroke="#185FA5" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="66" y="448" font-size="13" font-weight="500" fill="#185FA5">VPC · private subnet</text>
+<rect x="68" y="458" width="150" height="42" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="143" y="476" font-size="14" font-weight="500" fill="#042C53" text-anchor="middle">RDS Postgres</text>
+<text x="143" y="492" font-size="12" fill="#185FA5" text-anchor="middle">Aurora Serverless v2</text>
+
+<rect x="248" y="436" width="160" height="50" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="328" y="456" font-size="14" font-weight="500" fill="#2C2C2A" text-anchor="middle">S3 buckets</text>
+<text x="328" y="473" font-size="12" fill="#5F5E5A" text-anchor="middle">SPA · photos</text>
+
+<rect x="428" y="436" width="178" height="50" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="517" y="456" font-size="14" font-weight="500" fill="#412402" text-anchor="middle">Bedrock</text>
+<text x="517" y="473" font-size="12" fill="#854F0B" text-anchor="middle">Claude vision</text>
+
+<rect x="55" y="536" width="551" height="42" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text x="330" y="555" font-size="14" font-weight="500" fill="#2C2C2A" text-anchor="middle">CloudWatch + X-Ray</text>
+<text x="330" y="571" font-size="12" fill="#5F5E5A" text-anchor="middle">logs · traces · metrics — observes all services</text>
+
+<rect x="90" y="614" width="200" height="46" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="190" y="633" font-size="14" font-weight="500" fill="#412402" text-anchor="middle">Stripe Connect</text>
+<text x="190" y="649" font-size="12" fill="#854F0B" text-anchor="middle">payments · webhooks</text>
+
+<rect x="380" y="614" width="200" height="46" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="480" y="633" font-size="14" font-weight="500" fill="#412402" text-anchor="middle">Xero</text>
+<text x="480" y="649" font-size="12" fill="#854F0B" text-anchor="middle">accounting export</text>
+
+<line x1="170" y1="96" x2="145" y2="156" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="250" y1="96" x2="320" y2="156" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="470" y1="96" x2="360" y2="156" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="420" y1="181" x2="438" y2="181" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="334" y1="206" x2="334" y2="230" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="142" y1="334" x2="142" y2="356" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="230" y1="381" x2="248" y2="381" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="408" y1="381" x2="428" y2="381" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="517" y1="406" x2="517" y2="436" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<path d="M55 300 L40 300 L40 470 L55 470" fill="none" stroke="#73726c" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<line x1="190" y1="596" x2="190" y2="614" stroke="#9c9a92" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrowd)"/>
+<line x1="480" y1="596" x2="480" y2="614" stroke="#9c9a92" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrowd)"/>
+</svg>

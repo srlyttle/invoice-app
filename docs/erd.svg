@@ -1,0 +1,100 @@
+<svg width="100%" viewBox="0 0 680 630" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title>AutoQuote data model — estimates and invoices as separate entities</title>
+<desc>Entity relationship diagram. Clients has many estimates and many invoices. Estimates has many estimate line items; invoices has many invoice line items. An estimate optionally links to many invoices via a nullable estimate_id foreign key, so one signed estimate can be billed by several invoices, or none.</desc>
+
+<rect x="245" y="40" width="190" height="92" rx="8" fill="#F7F5EF" stroke="#888780" stroke-width="0.5"/>
+<rect x="245" y="40" width="190" height="26" rx="8" fill="#D3D1C7"/>
+<rect x="245" y="52" width="190" height="14" fill="#D3D1C7"/>
+<text x="257" y="58" font-size="13" font-weight="500" fill="#2C2C2A">clients</text>
+<text x="257" y="80" font-size="12" fill="#2C2C2A">id</text><text x="423" y="80" font-size="11" fill="#534AB7" text-anchor="end">PK</text>
+<text x="257" y="102" font-size="12" fill="#2C2C2A">name</text>
+<text x="257" y="124" font-size="12" fill="#2C2C2A">email</text>
+<line x1="245" y1="88" x2="435" y2="88" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="245" y1="110" x2="435" y2="110" stroke="#E8E6DF" stroke-width="0.5"/>
+
+<rect x="60" y="200" width="190" height="136" rx="8" fill="#F7F5EF" stroke="#0F6E56" stroke-width="0.5"/>
+<rect x="60" y="200" width="190" height="26" rx="8" fill="#9FE1CB"/>
+<rect x="60" y="212" width="190" height="14" fill="#9FE1CB"/>
+<text x="72" y="218" font-size="13" font-weight="500" fill="#04342C">estimates</text>
+<text x="72" y="240" font-size="12" fill="#2C2C2A">id</text><text x="238" y="240" font-size="11" fill="#534AB7" text-anchor="end">PK</text>
+<text x="72" y="262" font-size="12" fill="#2C2C2A">client_id</text><text x="238" y="262" font-size="11" fill="#185FA5" text-anchor="end">FK</text>
+<text x="72" y="284" font-size="12" fill="#2C2C2A">status</text>
+<text x="72" y="306" font-size="12" fill="#2C2C2A">valid_until</text>
+<text x="72" y="328" font-size="12" fill="#2C2C2A">total</text>
+<line x1="60" y1="248" x2="250" y2="248" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="60" y1="270" x2="250" y2="270" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="60" y1="292" x2="250" y2="292" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="60" y1="314" x2="250" y2="314" stroke="#E8E6DF" stroke-width="0.5"/>
+
+<rect x="430" y="200" width="190" height="180" rx="8" fill="#F7F5EF" stroke="#854F0B" stroke-width="0.5"/>
+<rect x="430" y="200" width="190" height="26" rx="8" fill="#FAC775"/>
+<rect x="430" y="212" width="190" height="14" fill="#FAC775"/>
+<text x="442" y="218" font-size="13" font-weight="500" fill="#412402">invoices</text>
+<text x="442" y="240" font-size="12" fill="#2C2C2A">id</text><text x="608" y="240" font-size="11" fill="#534AB7" text-anchor="end">PK</text>
+<text x="442" y="262" font-size="12" fill="#2C2C2A">client_id</text><text x="608" y="262" font-size="11" fill="#185FA5" text-anchor="end">FK</text>
+<text x="442" y="284" font-size="12" fill="#2C2C2A">estimate_id</text><text x="608" y="284" font-size="11" fill="#185FA5" text-anchor="end">FK · null</text>
+<text x="442" y="306" font-size="12" fill="#2C2C2A">invoice_number</text>
+<text x="442" y="328" font-size="12" fill="#2C2C2A">status</text>
+<text x="442" y="350" font-size="12" fill="#2C2C2A">due_at</text>
+<text x="442" y="372" font-size="12" fill="#2C2C2A">total</text>
+<line x1="430" y1="248" x2="620" y2="248" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="270" x2="620" y2="270" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="292" x2="620" y2="292" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="314" x2="620" y2="314" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="336" x2="620" y2="336" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="358" x2="620" y2="358" stroke="#E8E6DF" stroke-width="0.5"/>
+
+<rect x="60" y="430" width="190" height="158" rx="8" fill="#F7F5EF" stroke="#0F6E56" stroke-width="0.5"/>
+<rect x="60" y="430" width="190" height="26" rx="8" fill="#E1F5EE"/>
+<rect x="60" y="442" width="190" height="14" fill="#E1F5EE"/>
+<text x="72" y="448" font-size="13" font-weight="500" fill="#04342C">estimate_line_items</text>
+<text x="72" y="470" font-size="12" fill="#2C2C2A">id</text><text x="238" y="470" font-size="11" fill="#534AB7" text-anchor="end">PK</text>
+<text x="72" y="492" font-size="12" fill="#2C2C2A">estimate_id</text><text x="238" y="492" font-size="11" fill="#185FA5" text-anchor="end">FK</text>
+<text x="72" y="514" font-size="12" fill="#2C2C2A">description</text>
+<text x="72" y="536" font-size="12" fill="#2C2C2A">qty</text>
+<text x="72" y="558" font-size="12" fill="#2C2C2A">unit</text>
+<text x="72" y="580" font-size="12" fill="#2C2C2A">unit_price</text>
+<line x1="60" y1="478" x2="250" y2="478" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="60" y1="500" x2="250" y2="500" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="60" y1="522" x2="250" y2="522" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="60" y1="544" x2="250" y2="544" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="60" y1="566" x2="250" y2="566" stroke="#E8E6DF" stroke-width="0.5"/>
+
+<rect x="430" y="430" width="190" height="158" rx="8" fill="#F7F5EF" stroke="#854F0B" stroke-width="0.5"/>
+<rect x="430" y="430" width="190" height="26" rx="8" fill="#FAEEDA"/>
+<rect x="430" y="442" width="190" height="14" fill="#FAEEDA"/>
+<text x="442" y="448" font-size="13" font-weight="500" fill="#412402">invoice_line_items</text>
+<text x="442" y="470" font-size="12" fill="#2C2C2A">id</text><text x="608" y="470" font-size="11" fill="#534AB7" text-anchor="end">PK</text>
+<text x="442" y="492" font-size="12" fill="#2C2C2A">invoice_id</text><text x="608" y="492" font-size="11" fill="#185FA5" text-anchor="end">FK</text>
+<text x="442" y="514" font-size="12" fill="#2C2C2A">description</text>
+<text x="442" y="536" font-size="12" fill="#2C2C2A">qty</text>
+<text x="442" y="558" font-size="12" fill="#2C2C2A">unit</text>
+<text x="442" y="580" font-size="12" fill="#2C2C2A">unit_price</text>
+<line x1="430" y1="478" x2="620" y2="478" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="500" x2="620" y2="500" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="522" x2="620" y2="522" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="544" x2="620" y2="544" stroke="#E8E6DF" stroke-width="0.5"/>
+<line x1="430" y1="566" x2="620" y2="566" stroke="#E8E6DF" stroke-width="0.5"/>
+
+<path d="M300 132 L300 166 L155 166 L155 200" fill="none" stroke="#73726c" stroke-width="1"/>
+<text x="308" y="152" font-size="11" fill="#5F5E5A">1</text>
+<text x="140" y="192" font-size="11" fill="#5F5E5A">N</text>
+
+<path d="M380 132 L380 166 L525 166 L525 200" fill="none" stroke="#73726c" stroke-width="1"/>
+<text x="366" y="152" font-size="11" fill="#5F5E5A" text-anchor="end">1</text>
+<text x="533" y="192" font-size="11" fill="#5F5E5A">N</text>
+
+<line x1="155" y1="336" x2="155" y2="430" stroke="#73726c" stroke-width="1"/>
+<text x="140" y="352" font-size="11" fill="#5F5E5A">1</text>
+<text x="140" y="424" font-size="11" fill="#5F5E5A">N</text>
+
+<line x1="525" y1="380" x2="525" y2="430" stroke="#73726c" stroke-width="1"/>
+<text x="510" y="396" font-size="11" fill="#5F5E5A" text-anchor="end">1</text>
+<text x="510" y="424" font-size="11" fill="#5F5E5A" text-anchor="end">N</text>
+
+<line x1="250" y1="283" x2="430" y2="283" stroke="#73726c" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="258" y="277" font-size="11" fill="#5F5E5A">0..1</text>
+<text x="422" y="277" font-size="11" fill="#5F5E5A" text-anchor="end">N</text>
+<rect x="300" y="290" width="80" height="18" rx="4" fill="#F7F5EF"/>
+<text x="340" y="303" font-size="11" fill="#5F5E5A" text-anchor="middle">billed by</text>
+</svg>

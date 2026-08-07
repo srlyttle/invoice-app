@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+.env
+.env.*
+.DS_Store
