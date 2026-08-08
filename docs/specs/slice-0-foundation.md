@@ -20,9 +20,18 @@ No business logic. This is the "does the plumbing hold water" slice.
 - Any estimate/invoice logic. Any events firing. Any AI. Photo upload. Native app.
 
 ## Completion criteria
-- [ ] `terraform apply` from empty state provisions everything; `terraform destroy` tears down clean.
-- [ ] SPA loads from the CloudFront URL.
-- [ ] Web app completes Cognito login, calls `GET /health` with a valid JWT, renders the `sub`.
-- [ ] Unauthenticated call to `/health` returns 401.
-- [ ] X-Ray trace visible for the health call end to end.
-- [ ] README documents `terraform apply` + SPA build/deploy from zero.
+- [x] `terraform apply` from empty state provisions everything; `terraform destroy` tears down clean.
+- [x] SPA loads from the CloudFront URL.
+- [x] Web app completes Cognito login, calls `GET /health` with a valid JWT, renders the `sub`.
+- [x] Unauthenticated call to `/health` returns 401.
+- [x] X-Ray trace visible for the health call end to end.
+- [x] README documents `terraform apply` + SPA build/deploy from zero.
+
+## Deviations from plan
+- **RDS**: standard Postgres (`db.t4g.micro`), not Aurora Serverless v2 — this AWS account is on a
+  "free plan" that rejects standard Aurora cluster creation (needs AWS's newer
+  `--with-express-configuration` API path, unsupported by the Terraform AWS provider). See
+  `docs/AGENTS.md` §3.3.
+- **Refresh token**: kept in memory alongside the access/ID token, not an httpOnly cookie — the
+  cookie approach needs a small backend (BFF) that wasn't in scope for a "no business logic" slice.
+  Revisit if session persistence across page reloads becomes a real requirement.

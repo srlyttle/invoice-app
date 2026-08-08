@@ -1,8 +1,11 @@
 node_modules/
 dist/
+.build/
 .terraform/
 *.tfstate
 *.tfstate.*
+tfplan
 .env
 .env.*
+!.env.example
 .DS_Store
