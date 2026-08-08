@@ -103,7 +103,12 @@ Estimates and invoices are **separate tables**, not one document with a type fla
 **Invoice numbering** is a real constraint: sequential + gapless, per legal entity, allocated
 transactionally (a reserved sequence, not a UUID or a random counter). Get it right early.
 
-- **RDS Postgres (Aurora Serverless v2)** — private VPC subnet.
+- **RDS Postgres** — private VPC subnet. Originally planned as Aurora Serverless v2; deferred to
+  standard RDS (`db.t4g.micro`, Free Tier eligible) in Slice 0 because this AWS account is on a
+  "free plan" that rejects standard Aurora cluster creation (AWS requires the newer
+  `--with-express-configuration` API path for free-plan accounts, which the Terraform AWS provider
+  doesn't yet support). Revisit Aurora Serverless v2 once the account plan is upgraded or provider
+  support lands — the schema/access pattern doesn't change either way.
 - **S3** — SPA assets + job photos (photos uploaded direct via presigned URLs).
 - **CloudFront** — serves SPA + fronts photo delivery.
 
